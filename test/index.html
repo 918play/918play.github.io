@@ -2,6 +2,7 @@
 <html>
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-HhDS/ovsFrvrvoAw54CYzud9qb8w2bXXfw0x/LAWT/U='; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex, nofollow">
   <meta name="referrer" content="no-referrer">
@@ -42,7 +43,7 @@
   </main>
   <script>(function () {
   var raw = (new URLSearchParams(location.search).get('ref') || '').trim();
-  if (!(/^\d{10}$/.test(raw) || /^(?=.*[A-Za-z])[A-Za-z0-9]{4,32}$/.test(raw))) return;
+  if (!(/^\d{10}$/.test(raw) || /^(?=.*[A-Za-z])[A-Za-z0-9]{4,32}$/.test(raw)) || /^(cs|safedebug)$/i.test(raw)) return;
   var doors = document.querySelectorAll('a.door');
   for (var i = 0; i < doors.length; i++) {
     try {
